@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4eb">
+  <meta name="description" content="Resumen de compra de demostración de Energía Solar.">
+  <title>Checkout | Energía Solar</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="wrap site-header">
+    <a class="brand" href="index.html" aria-label="Energía Solar, inicio">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      Energía Solar
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="nav-link" href="products.html">Productos</a>
+      <a class="nav-link" href="about.html">Nosotros</a>
+      <a class="nav-link" href="envios.html">Envíos</a>
+    </nav>
+  </header>
+
+  <main class="wrap page-main checkout-main">
+    <div class="page-heading">
+      <p class="eyebrow">Checkout demo</p>
+      <h1>Revisa tu producto.</h1>
+      <p class="intro">Este es el inicio del proceso de compra. Aún no se realizan cobros en este sitio.</p>
+    </div>
+
+    <section class="checkout-card" aria-live="polite">
+      <p class="product-tag">Resumen de compra</p>
+      <h2 id="checkout-product">Cargando producto…</h2>
+      <p id="checkout-description" class="checkout-description"></p>
+      <div class="detail-price">Total: por confirmar<span>Precio final y disponibilidad pendientes de confirmación.</span></div>
+      <div class="checkout-notice">
+        <strong>Pago en línea aún no habilitado</strong>
+        <p>El checkout está preparado como demostración. Para aceptar pedidos y pagos reales, hay que definir precios, inventario, envío y conectar una pasarela de pago.</p>
+      </div>
+      <a class="button" href="products.html">Volver a productos</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Energía Solar</span>
+    <span>Una forma más inteligente de aprovechar la energía.</span>
+  </footer>
+
+  <script>
+    const products = {
+      panel: {
+        name: "Panel solar individual",
+        description: "Producto demo · Panel"
+      },
+      hogar: {
+        name: "Solución solar para hogar",
+        description: "Producto demo · Hogar"
+      },
+      negocio: {
+        name: "Solución solar para negocio",
+        description: "Producto demo · Negocio"
+      }
+    };
+
+    const product = products[new URLSearchParams(window.location.search).get("product")];
+    const heading = document.getElementById("checkout-product");
+    const description = document.getElementById("checkout-description");
+
+    if (product) {
+      heading.textContent = product.name;
+      description.textContent = product.description;
+    } else {
+      heading.textContent = "Producto no encontrado";
+      description.textContent = "Vuelve a la página de productos y selecciona uno de los productos disponibles.";
+    }
+  </script>
+</body>
+</html>

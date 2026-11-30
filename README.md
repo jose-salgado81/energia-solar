@@ -9,4 +9,6 @@ Landing page estática para promover paneles solares. No requiere dependencias n
 3. Deja vacío el comando de compilación y usa `.` como directorio de salida.
 4. Guarda y despliega.
 
-La página de entrada es `index.html`. Actualiza el nombre comercial, los textos y el número de WhatsApp antes de publicar si deseas otros datos.
+La página de entrada es `index.html`; `products.html` enlaza a tres páginas individuales (`producto-panel.html`, `producto-hogar.html` y `producto-negocio.html`). `about.html` presenta la distribuidora y al fabricante Tonalli, y `envios.html` describe envíos y garantía.
+
+Los botones **Buy now** llevan al checkout de demostración en `checkout.html`; no abren WhatsApp ni procesan pagos. Para aceptar compras reales, confirma precios y disponibilidad y conecta una pasarela de pago antes de publicar la tienda como funcional.
