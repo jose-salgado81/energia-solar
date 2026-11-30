@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4eb">
+  <meta name="description" content="Reduce tu recibo de luz con paneles solares. Solicita una cotización personalizada por WhatsApp.">
+  <title>Energía Solar | Ahorra con el sol</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231d;
+      --muted: #66736b;
+      --green: #245c3e;
+      --lime: #d7ed75;
+      --paper: #f4f4eb;
+      --white: #fffefa;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--green);
+    }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .nav-link:hover { color: var(--green); }
+
+    .hero {
+      display: grid;
+      min-height: 560px;
+      grid-template-columns: 1fr .92fr;
+      align-items: center;
+      gap: 48px;
+      padding: 36px 0 74px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(3rem, 6.4vw, 5.7rem);
+      font-weight: 680;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+
+    h1 span { color: var(--green); }
+
+    .intro {
+      max-width: 480px;
+      margin: 24px 0 30px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font-size: .94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #193f2b;
+    }
+
+    .note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .visual {
+      position: relative;
+      display: grid;
+      min-height: 420px;
+      overflow: hidden;
+      place-items: center;
+      border-radius: 28px;
+      background: #dce8c5;
+    }
+
+    .sun {
+      position: absolute;
+      top: 54px;
+      right: 56px;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #f4c85a;
+      box-shadow: 0 0 0 18px rgb(244 200 90 / 15%), 0 0 0 38px rgb(244 200 90 / 10%);
+    }
+
+    .hill {
+      position: absolute;
+      right: -15%;
+      bottom: -27%;
+      left: -15%;
+      height: 58%;
+      border-radius: 50% 50% 0 0;
+      background: #9db884;
+      transform: rotate(-8deg);
+    }
+
+    .hill-back {
+      bottom: -34%;
+      left: -30%;
+      background: #b6ca96;
+      transform: rotate(12deg);
+    }
+
+    .panel {
+      position: relative;
+      z-index: 1;
+      width: min(77%, 365px);
+      margin: 78px 0 0;
+      filter: drop-shadow(0 22px 18px rgb(29 55 42 / 19%));
+      transform: rotate(-9deg);
+    }
+
+    .panel svg { display: block; width: 100%; }
+
+    .visual-label {
+      position: absolute;
+      z-index: 2;
+      right: 22px;
+      bottom: 22px;
+      padding: 10px 15px;
+      border: 1px solid rgb(255 255 255 / 55%);
+      border-radius: 999px;
+      background: rgb(255 254 250 / 85%);
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .benefits {
+      padding: 38px 0 82px;
+      border-top: 1px solid #dfe1d5;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .benefit {
+      padding: 8px 8px 0 0;
+    }
+
+    .benefit-number {
+      color: #8d9a8b;
+      font-size: .77rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+    }
+
+    h2 {
+      margin: 14px 0 8px;
+      font-size: 1.18rem;
+      letter-spacing: -.035em;
+    }
+
+    .benefit p {
+      max-width: 290px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+      padding: 32px;
+      border-radius: 20px;
+      background: var(--lime);
+    }
+
+    .contact h2 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+    }
+
+    .contact p {
+      margin: 0;
+      color: #4f6143;
+      font-size: .92rem;
+    }
+
+    .contact .button {
+      flex: 0 0 auto;
+      background: var(--ink);
+    }
+
+    .contact .button:hover { background: #33463a; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 0 28px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      header { padding: 20px 0; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 46px 0 52px;
+      }
+      h1 { font-size: clamp(3.2rem, 15vw, 5.1rem); }
+      .visual { min-height: 340px; }
+      .sun { top: 42px; right: 42px; width: 72px; height: 72px; }
+      .benefits { padding: 30px 0 54px; }
+      .benefit-grid { grid-template-columns: 1fr; gap: 24px; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 26px; }
+      footer { flex-direction: column; gap: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="Energía Solar, inicio">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      Energía Solar
+    </a>
+    <a class="nav-link" href="#beneficios">Conoce los beneficios</a>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Energía limpia para tu hogar</p>
+        <h1 id="hero-title">El sol trabaja. <span>Tú ahorras.</span></h1>
+        <p class="intro">Da el paso a la energía solar con una solución pensada para tu espacio, tu consumo y tus planes.</p>
+        <a class="button" href="https://wa.me/526121276662?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20paneles%20solares" target="_blank" rel="noopener noreferrer">
+          Cotiza por WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+        <p class="note">Cuéntanos qué necesitas y te orientamos sin compromiso.</p>
+      </div>
+
+      <div class="visual" role="img" aria-label="Ilustración de un panel solar bajo el sol">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="hill hill-back" aria-hidden="true"></div>
+        <div class="hill" aria-hidden="true"></div>
+        <div class="panel" aria-hidden="true">
+          <svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M56 35 324 55 286 199 18 178Z" fill="#204b3a" stroke="#fffefa" stroke-width="5" stroke-linejoin="round"/>
+            <path d="m113 39-32 142M174 43l-29 143m91-138-27 143m88-138-25 142M39 99l270 20M28 140l270 20" fill="none" stroke="#9bc5a1" stroke-width="3" opacity=".8"/>
+            <path d="m72 44 31 2-31 137-31-2Zm61 5 31 2-29 137-31-2Zm61 5 31 2-27 137-31-2Zm61 5 31 2-25 137-31-2Z" fill="#376b53" opacity=".55"/>
+          </svg>
+        </div>
+        <span class="visual-label">Energía del futuro, hoy</span>
+      </div>
+    </section>
+
+    <section class="benefits wrap" id="beneficios" aria-label="Beneficios de la energía solar">
+      <div class="benefit-grid">
+        <article class="benefit">
+          <span class="benefit-number">01 / AHORRO</span>
+          <h2>Menos dependencia de la red</h2>
+          <p>Genera parte de la energía que consumes y dale un respiro a tu recibo de luz.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-number">02 / A TU MEDIDA</span>
+          <h2>Una solución para tu espacio</h2>
+          <p>Conoce opciones residenciales y comerciales según tu consumo y necesidades.</p>
+        </article>
+        <article class="benefit">
+          <span class="benefit-number">03 / MÁS LIMPIO</span>
+          <h2>Elige energía renovable</h2>
+          <p>Aprovecha una fuente natural y contribuye a un futuro con menos emisiones.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact wrap" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">¿Listo para aprovechar el sol?</h2>
+        <p>Hablemos de tu proyecto y resolvamos tus dudas.</p>
+      </div>
+      <a class="button" href="https://wa.me/526121276662?text=Hola%2C%20quiero%20cotizar%20paneles%20solares" target="_blank" rel="noopener noreferrer">
+        Escríbenos <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Energía Solar</span>
+    <span>Una forma más inteligente de aprovechar la energía.</span>
+  </footer>
+</body>
+</html>
