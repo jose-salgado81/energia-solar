@@ -25,14 +25,14 @@
     <div class="page-heading">
       <p class="eyebrow">Checkout demo</p>
       <h1>Revisa tu producto.</h1>
-      <p class="intro">Este es el inicio del proceso de compra. Aún no se realizan cobros en este sitio.</p>
+      <p class="intro">Revisa el panel PS-640W-B antes de solicitar información. Aún no se realizan cobros en este sitio.</p>
     </div>
 
     <section class="checkout-card" aria-live="polite">
       <p class="product-tag">Resumen de compra</p>
       <h2 id="checkout-product">Cargando producto…</h2>
       <p id="checkout-description" class="checkout-description"></p>
-      <div class="detail-price">Total: por confirmar<span>Precio final y disponibilidad pendientes de confirmación.</span></div>
+      <div class="detail-price">Panel solar bifacial PS-640W-B<span>Precio unitario según cantidad; consulta los precios por volumen en la ficha del producto. Importes en USD, sin IVA.</span></div>
       <div class="checkout-notice">
         <strong>Pago en línea aún no habilitado</strong>
         <p>El checkout está preparado como demostración. Para aceptar pedidos y pagos reales, hay que definir precios, inventario, envío y conectar una pasarela de pago.</p>
@@ -47,31 +47,16 @@
   </footer>
 
   <script>
-    const products = {
-      panel: {
-        name: "Panel solar individual",
-        description: "Producto demo · Panel"
-      },
-      hogar: {
-        name: "Solución solar para hogar",
-        description: "Producto demo · Hogar"
-      },
-      negocio: {
-        name: "Solución solar para negocio",
-        description: "Producto demo · Negocio"
-      }
-    };
-
-    const product = products[new URLSearchParams(window.location.search).get("product")];
+    const product = new URLSearchParams(window.location.search).get("product");
     const heading = document.getElementById("checkout-product");
     const description = document.getElementById("checkout-description");
 
-    if (product) {
-      heading.textContent = product.name;
-      description.textContent = product.description;
+    if (product === "ps-640w-b") {
+      heading.textContent = "Panel solar bifacial PS-640W-B · 640 W";
+      description.textContent = "Módulo bifacial monocristalino N-Type TOPCon de 156 celdas.";
     } else {
       heading.textContent = "Producto no encontrado";
-      description.textContent = "Vuelve a la página de productos y selecciona uno de los productos disponibles.";
+      description.textContent = "Vuelve a la página de productos para ver el panel solar PS-640W-B.";
     }
   </script>
 </body>

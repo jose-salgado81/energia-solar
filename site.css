@@ -159,6 +159,43 @@ footer {
   gap: 22px;
 }
 
+.how-it-works {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  align-items: center;
+  gap: 40px;
+  padding: 38px 0 74px;
+  border-top: 1px solid #dfe1d5;
+}
+
+.how-copy h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+
+.how-copy p:last-child {
+  max-width: 420px;
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+
+.video-frame {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: #dce8c5;
+  box-shadow: 0 18px 38px rgb(23 35 29 / 10%);
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .page-main {
   padding: 50px 0 74px;
 }
@@ -181,6 +218,10 @@ footer {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 20px;
+}
+
+.product-grid-single {
+  grid-template-columns: minmax(0, 680px);
 }
 
 .product-card {
@@ -364,6 +405,139 @@ footer {
 
 .product-detail-copy .demo-note { max-width: 420px; }
 
+.specifications {
+  margin-top: 70px;
+  padding-top: 42px;
+  border-top: 1px solid #dfe1d5;
+}
+
+.specifications .page-heading h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  letter-spacing: -.055em;
+}
+
+.specifications .page-heading .intro { margin-bottom: 0; }
+
+.specification-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.specification-group {
+  padding: 24px;
+  border: 1px solid #e3e5db;
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.specification-group h3 {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+}
+
+.specification-list { margin: 0; }
+
+.specification-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid #e9ebe3;
+  font-size: .86rem;
+}
+
+.specification-list dt { color: var(--muted); }
+
+.specification-list dd {
+  margin: 0;
+  font-weight: 650;
+  text-align: right;
+}
+
+.specification-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.pricing {
+  margin-top: 70px;
+  padding-top: 42px;
+  border-top: 1px solid #dfe1d5;
+}
+
+.pricing .page-heading h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  letter-spacing: -.055em;
+}
+
+.pricing .page-heading .intro { margin-bottom: 0; }
+
+.price-notice {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border: 1px solid #e8c77d;
+  border-radius: 14px;
+  background: #fff4d8;
+  color: #59451e;
+  font-size: .9rem;
+}
+
+.price-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e3e5db;
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.price-table caption {
+  padding: 16px 18px 10px;
+  color: var(--muted);
+  font-size: .84rem;
+  text-align: left;
+}
+
+.price-table th,
+.price-table td {
+  padding: 13px 18px;
+  border-top: 1px solid #e9ebe3;
+  white-space: nowrap;
+}
+
+.price-table th {
+  color: var(--green);
+  font-size: .78rem;
+  font-weight: 750;
+}
+
+.price-table td { font-size: .9rem; }
+
+.price-table td:last-child { font-weight: 700; }
+
+.price-source { margin: 24px 0 0; }
+
+.price-source img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.price-source figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
 .checkout-main { max-width: 850px; }
 
 .checkout-card {
@@ -505,6 +679,8 @@ footer {
   .shipping-grid { grid-template-columns: 1fr; }
   .product-detail { grid-template-columns: 1fr; }
   .product-detail-art { min-height: 350px; }
+  .how-it-works { grid-template-columns: 1fr; gap: 24px; }
+  .specification-groups { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 580px) {
@@ -525,6 +701,14 @@ footer {
   .about-copy,
   .about-highlight { padding: 24px; }
   .product-detail-art { min-height: 290px; }
+  .how-it-works { padding: 30px 0 54px; }
+  .video-frame { border-radius: 14px; }
+  .specifications { margin-top: 48px; padding-top: 30px; }
+  .specification-group { padding: 18px; }
+  .specification-list div { gap: 10px; font-size: .8rem; }
+  .pricing { margin-top: 48px; padding-top: 30px; }
+  .price-table th,
+  .price-table td { padding: 11px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

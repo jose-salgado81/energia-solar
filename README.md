@@ -9,6 +9,8 @@ Landing page estática para promover paneles solares. No requiere dependencias n
 3. Deja vacío el comando de compilación y usa `.` como directorio de salida.
 4. Guarda y despliega.
 
-La página de entrada es `index.html`; `products.html` enlaza a tres páginas individuales (`producto-panel.html`, `producto-hogar.html` y `producto-negocio.html`). `about.html` presenta la distribuidora y al fabricante Tonalli, y `envios.html` describe envíos y garantía.
+La página de entrada es `index.html`; `products.html` muestra el panel bifacial PS-640W-B y enlaza a su ficha de producto en `producto-panel.html`. `about.html` presenta la distribuidora y al fabricante Tonalli, y `envios.html` describe envíos y garantía.
 
-Los botones **Buy now** llevan al checkout de demostración en `checkout.html`; no abren WhatsApp ni procesan pagos. Para aceptar compras reales, confirma precios y disponibilidad y conecta una pasarela de pago antes de publicar la tienda como funcional.
+El botón **Buy now** lleva al checkout de demostración en `checkout.html`; no abre WhatsApp ni procesa pagos. Para aceptar compras reales, confirma precios y disponibilidad y conecta una pasarela de pago antes de publicar la tienda como funcional.
+
+La página de producto incluye los precios unitarios por volumen de `prices.jpeg`. Los importes están expresados en USD y antes de IVA.
