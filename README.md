@@ -13,4 +13,4 @@ La página de entrada es `index.html`; `products.html` muestra el panel bifacial
 
 El botón **Buy now** lleva al checkout de demostración en `checkout.html`; no abre WhatsApp ni procesa pagos. Para aceptar compras reales, confirma precios y disponibilidad y conecta una pasarela de pago antes de publicar la tienda como funcional.
 
-La página de producto incluye los precios unitarios por volumen de `prices.jpeg`. Los importes están expresados en USD y antes de IVA.
+La página de producto incluye los precios unitarios por volumen de la lista proporcionada. Los importes están expresados en USD y antes de IVA.

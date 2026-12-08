@@ -523,21 +523,6 @@ footer {
 
 .price-table td:last-child { font-weight: 700; }
 
-.price-source { margin: 24px 0 0; }
-
-.price-source img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
-}
-
-.price-source figcaption {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: .8rem;
-}
-
 .checkout-main { max-width: 850px; }
 
 .checkout-card {
